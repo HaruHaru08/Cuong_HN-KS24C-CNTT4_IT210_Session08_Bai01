@@ -1,0 +1,20 @@
+Đoạn mã hiện tại gặp lỗi do hai nguyên nhân chính sau:
+
+Lọt khoảng trắng vào Database:
+
+Annotation @NotNull chỉ kiểm tra xem trường dữ liệu có bị null hay không.
+
+Khi người dùng nhập toàn khoảng trắng (space), giá trị đó không phải là null
+mà là một chuỗi rỗng có độ dài > 0. Vì vậy, @NotNull vẫn coi đó là hợp lệ và
+cho phép lưu vào database.
+
+Không chặn được request từ Postman (Lỗi 500):
+
+Trong UserController, tham số addressDto thiếu annotation @Valid (hoặc @Validated).
+
+Nếu không có @Valid, Spring Boot sẽ không kích hoạt quá trình kiểm tra các annotation
+validation bên trong DTO.
+
+Việc xảy ra lỗi 500 thay vì thông báo lỗi nhập liệu thường là do dữ liệu không hợp lệ
+đi sâu vào tầng Service hoặc Database, gây ra các ngoại lệ vi phạm ràng buộc
+(như ConstraintViolationException hoặc lỗi Logic) mà không được xử lý ở tầng Controller.
